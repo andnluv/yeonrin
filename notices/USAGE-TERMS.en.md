@@ -1,4 +1,4 @@
-# YEONRIN — Usage Terms (owner-selected release draft)
+# YEONRIN — Usage Terms
 
 These terms apply only to YEONRIN's original instructions and accompanying material where andnluv studio has the right to grant permission. They do not apply to SillyTavern's upstream components, third-party fonts or other separately licensed materials.
 
@@ -10,4 +10,4 @@ These terms apply only to YEONRIN's original instructions and accompanying mater
 - The andnluv studio name and logo are not included in this permission. Do not imply endorsement.
 - Third-party material remains governed by its original licenses. Nothing here restricts rights granted by those licenses or applicable law.
 
-This is a private release draft. The final official download and terms link have not yet been published.
+Official English edition: v0.3 BETA.
