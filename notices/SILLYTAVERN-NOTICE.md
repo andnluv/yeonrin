@@ -1,6 +1,6 @@
 # Third-party notice: SillyTavern
 
-YEONRIN v0.3 BETA English A is a compatible preset for SillyTavern, not the SillyTavern application. The approved A candidate remains unchanged. The following defaults were identified by comparing it with the official SillyTavern v1.20.2 source:
+YEONRIN v0.3 BETA English A is a compatible preset for SillyTavern, not the SillyTavern application. The English A JSON is unchanged. The following defaults were identified by comparing it with the official SillyTavern v1.20.2 source:
 
 - Source: SillyTavern v1.20.2, https://github.com/SillyTavern/SillyTavern/tree/1.20.2
 - Default preset: https://github.com/SillyTavern/SillyTavern/blob/1.20.2/default/content/presets/openai/Default.json
