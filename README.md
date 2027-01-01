@@ -7,8 +7,8 @@ YEONRIN is about the beauty a character notices, the things they want, and the c
 ## Get started
 
 - [Introduction, author’s note, examples and setup guide](index.html)
-- [Download the English v0.3 BETA JSON](downloads/YEONRIN_v0.3_BETA_EN_A.json) (use **Download raw file** in the GitHub file view).
-- [Report a problem or share feedback](https://github.com/andnluv/yeonrin/issues). Use a fictional or sanitised example; please omit private information, account details and API keys.
+- [Download the English v0.3 BETA JSON](downloads/YEONRIN_v0.3_BETA_EN_A.json).
+- Share feedback using the template on the introduction page in the community where you found YEONRIN. Use a fictional or sanitised example; please omit private information, account details and API keys.
 
 In SillyTavern's Chat Completion preset manager, import the JSON, select YEONRIN and preserve your connection settings. Start with the imported defaults. Turn on Language · English only if you want English explicitly. Use one length setting at a time.
 
@@ -20,4 +20,4 @@ The English edition changes 33 display labels, not the original prompt text, ena
 
 Original creator material may be used free for personal non-commercial roleplay and modified privately. Please share the official link rather than redistributing copies without prior agreement. Third-party materials remain under their own licenses. YEONRIN is independent and is not endorsed by SillyTavern.
 
-**Staging status:** This repository is a private release preview. Publishing and the final device and trademark checks are separate. No public release tag or official Pages URL has been activated.
+**Mobile verification:** Download, saving to Files and import into SillyTavern were confirmed on iPhone.
