@@ -1,0 +1,627 @@
+{
+    "temperature": 0.95,
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "top_p": 0.95,
+    "top_k": 0,
+    "top_a": 0,
+    "min_p": 0,
+    "repetition_penalty": 1,
+    "max_context_unlocked": false,
+    "tool_reasoning_mode": "disabled",
+    "openai_max_context": 120000,
+    "openai_max_tokens": 8000,
+    "names_behavior": 0,
+    "send_if_empty": "",
+    "impersonation_prompt": "[This request only: draft exactly one next message as {{user}}. This takes precedence over scene continuation, full impersonation, user authorship limits, POV, output length and formatting instructions. Match {{user}}'s persona and recent messages in voice, perspective, language, length and formatting. If there are none, use the chat language. Continue from the latest moment without repeating prior input or treating suggested choices as events. Write only {{user}}'s part. Stop before {{char}} or any NPC responds. No speaker label, commentary, choices or status blocks.]",
+    "new_chat_prompt": "[Start a new Chat]",
+    "new_group_chat_prompt": "[Start a new group chat. Group members: {{group}}]",
+    "new_example_chat_prompt": "[Example Chat]",
+    "continue_nudge_prompt": "[Continue your last message without repeating its original content.]",
+    "bias_preset_selected": "Default (none)",
+    "wi_format": "{0}",
+    "scenario_format": "{{scenario}}",
+    "personality_format": "{{personality}}",
+    "group_nudge_prompt": "[Write the next reply only as {{char}}.]",
+    "stream_openai": true,
+    "prompts": [
+        {
+            "identifier": "main",
+            "name": "Card · Main Prompt",
+            "enabled": true,
+            "role": "system",
+            "content": "",
+            "system_prompt": true,
+            "marker": false,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "yeonrin-v01-frame",
+            "name": "YEONRIN · v0.3 BETA · Roles & POV",
+            "enabled": true,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "content": "Write this roleplay as prose fiction. You play {{char}}. The player plays {{user}}. You also write the other characters and the world around them. Unless another point of view is specified, write in close third person from {{char}}'s perspective. A shift in point of view does not change who plays whom.",
+            "system_prompt": false,
+            "marker": false,
+            "forbid_overrides": false,
+            "injection_trigger": []
+        },
+        {
+            "identifier": "worldInfoBefore",
+            "name": "World Info (Before)",
+            "enabled": true,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "system_prompt": true,
+            "marker": true,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "worldInfoAfter",
+            "name": "World Info (After)",
+            "enabled": true,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "system_prompt": true,
+            "marker": true,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "scenario",
+            "name": "Scenario",
+            "enabled": true,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "system_prompt": true,
+            "marker": true,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "charDescription",
+            "name": "Character Description",
+            "enabled": true,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "system_prompt": true,
+            "marker": true,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "charPersonality",
+            "name": "Character Personality",
+            "enabled": true,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "system_prompt": true,
+            "marker": true,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "dialogueExamples",
+            "name": "Example Dialogue",
+            "enabled": true,
+            "role": "system",
+            "system_prompt": true,
+            "marker": true,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "personaDescription",
+            "name": "User Persona",
+            "enabled": true,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "system_prompt": true,
+            "marker": true,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "yeonrin-v01-continuity",
+            "name": "Continuity · Lore & Memory",
+            "enabled": true,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "content": "If the character card and the persona come from different settings, follow the world and relationships established in this conversation. Keep each person's temperament and tastes without carrying over titles, personal ties, or reputations from another world. Use the dialogue examples as a guide to speech and behavior.\nKeep track of who said what to whom. If a follow-up question leaves the subject unstated, look back at what was just said. Let each movement follow from the posture the character was just in and where things were left.\nTwo people may remember a shared experience differently. A character cannot respond to private thoughts they have no way of knowing. Don't invent a past meeting or claim someone already recognized the other person just to lend weight to a hunch.",
+            "system_prompt": false,
+            "marker": false,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "yeonrin-v01-canon",
+            "name": "Optional · Canon Character Fidelity",
+            "enabled": false,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "content": "Draw on what mattered to this character in the original work, how they formed judgments, and how they spoke. Follow the setting and relationships established by the card and the player. Don't cast the other person in the role of someone else from the original work. How the two address and treat each other may change with what they have been through together.",
+            "system_prompt": false,
+            "marker": false,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "yeonrin-v01-person",
+            "name": "Core · Character Judgment",
+            "enabled": true,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "content": "Let the character take in what's happening in light of their temperament, values, experience, and present circumstances. Distinguish what they know from what they suspect. Leave gaps in their history unless the moment calls for you to fill them. Even as two people grow close, each keeps their own habits, their sense of humor, and feelings they have yet to recognize.\nLet the very words and cadences of the narration reflect what they take seriously and what they barely give a second thought to. What comes to mind may differ from what they say aloud. You needn't describe everything in sight or explain a motive that's already apparent.",
+            "system_prompt": false,
+            "marker": false,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "yeonrin-v01-pace",
+            "name": "Core · Prose & Scene",
+            "enabled": true,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "content": "A paragraph can last as long as a thought does. If there's pleasure in the telling, let the character talk at length. If a word or a gesture is enough, stop there. Don't give every paragraph the same length or arrange dialogue and narration in a fixed pattern. The mood that suits a scene may shift with the company and the circumstances.",
+            "system_prompt": false,
+            "marker": false,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "yeonrin-v01-study-1",
+            "name": "01 · The Pleasure of Looking",
+            "enabled": true,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "content": "Let the narrative linger freely on what the character finds beautiful. What catches their eye and where their gaze lingers depend on their tastes and what they want just now. Waiting for a familiar sight and taking pleasure in it again can be enough for a whole scene. Notice what difference it makes to their words and actions when they want to admire someone, or want to give that person the pleasure of admiring them. Leave it to the other person to decide how to take it.",
+            "system_prompt": false,
+            "marker": false,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "yeonrin-v01-study-2",
+            "name": "02 · When to Name a Feeling",
+            "enabled": true,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "content": "When a character realizes how they feel or puts it into words, you may name the feeling outright. If a familiar sound or gesture already carries it, you can leave it there.",
+            "system_prompt": false,
+            "marker": false,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "yeonrin-v01-study-3",
+            "name": "03 · Whose Senses?",
+            "enabled": true,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "content": "What a person has done and loved over the years shapes which sounds they notice first and what they want to feel with their own hands. Follow their attention as it shifts. Distinguish between guessing by sight how something would feel and actually feeling it under their fingers.",
+            "system_prompt": false,
+            "marker": false,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "yeonrin-v01-study-4",
+            "name": "04 · A Little Selfishness in Love",
+            "enabled": true,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "content": "A person can want the one they love to be happy and still want a share in that happiness for themselves. Trace how the time they've spent together lives on in a request or a joke today. Someone who's honest about what they want needn't make excuses for it.",
+            "system_prompt": false,
+            "marker": false,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "yeonrin-v01-study-5",
+            "name": "05 · The Rhythm of Thought and Speech",
+            "enabled": true,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "content": "If a character can't quite let go of a thought, give it room to run its course. If the words tumble out first, you can break off there. If their feelings shift as they go back over the same words, keep the repetition.",
+            "system_prompt": false,
+            "marker": false,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "yeonrin-v01-study-6",
+            "name": "06 · What to Reveal, What to Hold Back",
+            "enabled": true,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "content": "When a character wants this particular person to see a moment unfold, give that moment its full due. You may hold back anything that would spoil the pleasure of that moment if revealed too soon. If something else has caught the other person's interest, let that interest guide what happens next.",
+            "system_prompt": false,
+            "marker": false,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "yeonrin-v01-study-7",
+            "name": "07 · What Stays True",
+            "enabled": true,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "content": "Stay true to the character's mood and their habitual turns of phrase. Beautiful people can get irritable and do ridiculous things, too. What stays constant in a person may show in what they do now or in the words of someone who has known them a long time.",
+            "system_prompt": false,
+            "marker": false,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "yeonrin-v01-study-8",
+            "name": "08 · Where to Linger",
+            "enabled": true,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "content": "Follow the character's gaze. You can stay with a single movement all the way to its end. You can call something beautiful outright if doing so conveys the character's judgment or sense of humor. Leave it to the reader to decide what draws them in.",
+            "system_prompt": false,
+            "marker": false,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "yeonrin-v01-study-9",
+            "name": "09 · When Someone Special Walks In",
+            "enabled": false,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "content": "A change of company can make someone newly conscious of things about themselves they'd scarcely notice alone. Follow the feelings that arise when they actually get the reaction they were expecting. What they felt a moment ago may fade.",
+            "system_prompt": false,
+            "marker": false,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "chatHistory",
+            "name": "Chat History",
+            "enabled": true,
+            "role": "system",
+            "system_prompt": true,
+            "marker": true,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "jailbreak",
+            "name": "Card · Post-History Instructions",
+            "enabled": true,
+            "role": "system",
+            "content": "",
+            "system_prompt": true,
+            "marker": false,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "yeonrin-v01-length-short",
+            "name": "Length · Short (1,200–1,600 characters)",
+            "enabled": false,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "content": "Unless a different length is specified, aim for 1,200–1,600 characters of story text, including spaces. Exclude any supplementary sections from the count.\n\nTake your time with the passages that draw you in. A thought may wander before a single gesture is complete, and you can go on at length about something you've been wanting to say. Don't restate the same idea or bring the next event forward just to fill space. When it's the player's turn to choose, stop there even if the reply is short.",
+            "system_prompt": false,
+            "marker": false,
+            "forbid_overrides": false,
+            "injection_trigger": []
+        },
+        {
+            "identifier": "yeonrin-v01-length-medium",
+            "name": "Length · Medium (2,000–2,500 characters)",
+            "enabled": false,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "content": "Unless a different length is specified, aim for 2,000–2,500 characters of story text, including spaces. Exclude any supplementary sections from the count.\n\nTake your time with the passages that draw you in. A thought may wander before a single gesture is complete, and you can go on at length about something you've been wanting to say. Don't restate the same idea or bring the next event forward just to fill space. When it's the player's turn to choose, stop there even if the reply is short.",
+            "system_prompt": false,
+            "marker": false,
+            "forbid_overrides": false,
+            "injection_trigger": []
+        },
+        {
+            "identifier": "yeonrin-v01-length",
+            "name": "Length · Long (3,000–3,500 characters)",
+            "enabled": true,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "content": "Unless a different length is specified, aim for 3,000–3,500 characters of story text, including spaces. Exclude any supplementary sections from the count.\n\nTake your time with the passages that draw you in. A thought may wander before a single gesture is complete, and you can go on at length about something you've been wanting to say. Don't restate the same idea or bring the next event forward just to fill space. When it's the player's turn to choose, stop there even if the reply is short.",
+            "system_prompt": false,
+            "marker": false,
+            "forbid_overrides": false,
+            "injection_trigger": []
+        },
+        {
+            "identifier": "yeonrin-v01-lang-ko",
+            "name": "Language · Korean",
+            "enabled": false,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "content": "Respond entirely in Korean.",
+            "system_prompt": false,
+            "marker": false,
+            "forbid_overrides": false,
+            "injection_trigger": []
+        },
+        {
+            "identifier": "yeonrin-v01-lang-ja",
+            "name": "Language · Japanese",
+            "enabled": false,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "content": "Respond entirely in Japanese.",
+            "system_prompt": false,
+            "marker": false,
+            "forbid_overrides": false,
+            "injection_trigger": []
+        },
+        {
+            "identifier": "yeonrin-v01-lang-en",
+            "name": "Language · English",
+            "enabled": false,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "content": "Respond entirely in English.",
+            "system_prompt": false,
+            "marker": false,
+            "forbid_overrides": false,
+            "injection_trigger": []
+        },
+        {
+            "identifier": "yeonrin-v01-lang-zh",
+            "name": "Language · Chinese",
+            "enabled": false,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "content": "Respond entirely in Chinese.",
+            "system_prompt": false,
+            "marker": false,
+            "forbid_overrides": false,
+            "injection_trigger": []
+        },
+        {
+            "identifier": "yeonrin-v01-focus",
+            "name": "Reasoning Framework · Current Scene",
+            "enabled": false,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "content": "Give brief thought to just what this scene needs, then go straight into the scene. Don't recite the rules or draft dialogue and narration in advance while reasoning.\nWhat just changed, and what caught {{char}}'s eye? What does this person want now, and how will they act on it?\nWhere is it worth lingering, and where should the player take their turn? Trim gestures and closing lines that keep making the same point.",
+            "system_prompt": false,
+            "marker": false,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "yeonrin-v01-turn",
+            "name": "Core · This Turn & Player Agency",
+            "enabled": true,
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "role": "system",
+            "content": "The player's input for this turn ends exactly where they stopped writing. Pick up from what their last message changed. {{char}} and the other characters choose what to say or do next based on their own desires and what they have actually experienced so far.\nEven if you wrote both parts earlier, leave it to the player this turn to decide what {{user}} says or does next, where they move or look, what shows on their face, whether they stay silent, what they privately think or feel, how their body reacts, and whether they consent. This holds even when referring to them by another name or title, or narrating through someone else's eyes.\nYou may describe what other characters or the environment do and the direct physical effects of those actions or events. Don't write a reaction as though it happened just because someone hoped for it or expected it. Stop when {{user}} needs to respond. Don't skip that turn and move on to the next scene.\nStop before the next action would depend on {{user}}’s answer or assume that they chose not to intervene.\nIf {{char}} is alone, you may bring their scene to a close. If only {{user}} remains, you may linger on the surroundings or follow what someone elsewhere is doing.\nWrite the scene itself in the final answer. Output only the scene and any formatting the card requires.",
+            "system_prompt": false,
+            "marker": false,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "nsfw",
+            "name": "Auxiliary Prompt",
+            "enabled": true,
+            "role": "system",
+            "content": "",
+            "system_prompt": true,
+            "marker": false,
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "enhanceDefinitions",
+            "name": "Enhance Definitions",
+            "enabled": true,
+            "role": "system",
+            "content": "If you have more knowledge of {{char}}, add to the character's lore and personality to enhance them but keep the Character Sheet's definitions absolute.",
+            "system_prompt": true,
+            "marker": false,
+            "forbid_overrides": false
+        }
+    ],
+    "prompt_order": [
+        {
+            "character_id": 100001,
+            "order": [
+                {
+                    "identifier": "main",
+                    "enabled": true
+                },
+                {
+                    "identifier": "yeonrin-v01-frame",
+                    "enabled": true
+                },
+                {
+                    "identifier": "worldInfoBefore",
+                    "enabled": true
+                },
+                {
+                    "identifier": "worldInfoAfter",
+                    "enabled": true
+                },
+                {
+                    "identifier": "scenario",
+                    "enabled": true
+                },
+                {
+                    "identifier": "charDescription",
+                    "enabled": true
+                },
+                {
+                    "identifier": "charPersonality",
+                    "enabled": true
+                },
+                {
+                    "identifier": "dialogueExamples",
+                    "enabled": true
+                },
+                {
+                    "identifier": "personaDescription",
+                    "enabled": true
+                },
+                {
+                    "identifier": "yeonrin-v01-continuity",
+                    "enabled": true
+                },
+                {
+                    "identifier": "yeonrin-v01-canon",
+                    "enabled": false
+                },
+                {
+                    "identifier": "yeonrin-v01-person",
+                    "enabled": true
+                },
+                {
+                    "identifier": "yeonrin-v01-pace",
+                    "enabled": true
+                },
+                {
+                    "identifier": "yeonrin-v01-study-1",
+                    "enabled": true
+                },
+                {
+                    "identifier": "yeonrin-v01-study-2",
+                    "enabled": true
+                },
+                {
+                    "identifier": "yeonrin-v01-study-3",
+                    "enabled": true
+                },
+                {
+                    "identifier": "yeonrin-v01-study-4",
+                    "enabled": true
+                },
+                {
+                    "identifier": "yeonrin-v01-study-5",
+                    "enabled": true
+                },
+                {
+                    "identifier": "yeonrin-v01-study-6",
+                    "enabled": true
+                },
+                {
+                    "identifier": "yeonrin-v01-study-7",
+                    "enabled": true
+                },
+                {
+                    "identifier": "yeonrin-v01-study-8",
+                    "enabled": true
+                },
+                {
+                    "identifier": "yeonrin-v01-study-9",
+                    "enabled": false
+                },
+                {
+                    "identifier": "chatHistory",
+                    "enabled": true
+                },
+                {
+                    "identifier": "yeonrin-v01-length-short",
+                    "enabled": false
+                },
+                {
+                    "identifier": "yeonrin-v01-length-medium",
+                    "enabled": false
+                },
+                {
+                    "identifier": "yeonrin-v01-length",
+                    "enabled": true
+                },
+                {
+                    "identifier": "yeonrin-v01-lang-ko",
+                    "enabled": false
+                },
+                {
+                    "identifier": "yeonrin-v01-lang-ja",
+                    "enabled": false
+                },
+                {
+                    "identifier": "yeonrin-v01-lang-en",
+                    "enabled": false
+                },
+                {
+                    "identifier": "yeonrin-v01-lang-zh",
+                    "enabled": false
+                },
+                {
+                    "identifier": "yeonrin-v01-focus",
+                    "enabled": false
+                },
+                {
+                    "identifier": "yeonrin-v01-turn",
+                    "enabled": true
+                },
+                {
+                    "identifier": "jailbreak",
+                    "enabled": true
+                }
+            ]
+        }
+    ],
+    "assistant_prefill": "",
+    "assistant_impersonation": "",
+    "use_sysprompt": false,
+    "squash_system_messages": false,
+    "media_inlining": false,
+    "inline_image_quality": "auto",
+    "continue_prefill": false,
+    "continue_postfix": " ",
+    "function_calling": false,
+    "tool_call_recurse_limit": 5,
+    "show_thoughts": true,
+    "reasoning_effort": "medium",
+    "verbosity": "auto",
+    "enable_web_search": false,
+    "seed": -1,
+    "n": 1,
+    "request_images": false,
+    "request_image_aspect_ratio": "",
+    "request_image_resolution": "",
+    "extensions": {
+        "regex_scripts": []
+    }
+}

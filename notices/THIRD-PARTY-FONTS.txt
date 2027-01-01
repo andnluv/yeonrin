@@ -1,0 +1,134 @@
+YEONRIN draft C9: embedded fonts
+
+LICENCE STATUS, 한글재민체 6.0: OFL confirmed in source-package attribution supplied by owner on 2027-01-01.
+The source-package attribution explicitly identifies the Korea Copyright Commission Gongu page and OFL.
+The live distribution page was inaccessible to this reviewer. The supplied official-package attribution is the evidence.
+
+1. YR Title Regular (modified version of 한글재민체 6.0, Hangeuljaemin6.0 TTF Regular, version 1.000)
+   Used for: the name in Hangul on the book title, on the red seal and beside YEONRIN
+   Copyright © 2025 Jae-gahb Park, Min Kim, Yoon Jeong Park, Huang-jia Chen. All rights reserved.
+   Trademark: Hangeuljaemin is a trademark of Jae-gahb Park, Min Kim, Yoon Jeong Park, Huang-jia Chen.
+   Made by: Tlab Inc.
+   Licence: SIL Open Font License, Version 1.1 (full text below)
+   Where the licence was checked: the font's page on Noonnu, https://noonnu.cc/font_page/1625, names the
+   SIL Open Font License and lists modification, copying, redistribution and embedding as allowed, and sale of
+   the font file as not allowed. Checked 2027-01-01.
+   Original distribution attribution: 한글재민체6 / CHEN HUANGJIA / 공유마당 저작권 위원회 / OFL.
+   https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13382163&menuNo=200026
+   The supplied ZIP includes this attribution and the 2026-06-23 revised TTF/OTF variants.
+   Both embedded glyph outlines and advance widths match the original Korean TTF after normalising
+   contour start point and implicit closing segments. They also exactly match the Noonnu WOFF2 source.
+   Original ZIP SHA-256: c59f40cd1d225afdf0d0db3a9e7a0c4ce2697110e4bb0701f0b05e2944518ab8
+   Original Korean TTF SHA-256: 756c43ba6fcb595aee60bd06bebc4273d4249ec363eaa239b258669c8e256fde
+   File used: Hangeuljaemin6TTF-Regular.woff2, project noonnu 2507-1, tag v1.0 (the source of
+   https://cdn.jsdelivr.net/gh/projectnoonnu/2507-1@1.0/Hangeuljaemin6TTF-Regular.woff2)
+   SHA-256: 255bee34f9ff9040324b640fcbed77b73ba12899141dce5096454a6d426b0321
+   Changes: cut down to the two syllables U+C5F0 and U+B9B0, hinting and layout tables removed. Letter shapes
+   and weight are unchanged; no artificial bold is applied.
+   Name: no Reserved Font Name statement was found in the supplied font metadata, attribution, or on the Noonnu page. As a precaution the
+   modified file carries a different name, and the original name is not used in its internal name or in the
+   page's font-family. The copyright notice is kept inside the font.
+
+2. Song Myung (Regular)
+   Used for: YEONRIN and the English titles
+   Copyright 2018 The SongMyung Project Authors
+   Licence: SIL Open Font License, Version 1.1
+   Source: npm package @fontsource/song-myung 6.0.1
+   Changes: subset to basic Latin, WOFF2
+
+3. Hahmlet (Variable, 100 to 900)
+   Used for: English body text, buttons and the small Hangul labels above the four features
+   Copyright 2020 The Hahmlet Project Authors (https://github.com/hyper-type/hahmlet)
+   Licence: SIL Open Font License, Version 1.1
+   Source: npm package @fontsource-variable/hahmlet 6.0.1
+   Changes: subset to basic Latin and the Hangul used on the page, WOFF2
+
+The book picture and the paper texture were made for this draft and contain no lettering.
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
